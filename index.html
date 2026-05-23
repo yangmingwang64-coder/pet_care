@@ -517,12 +517,17 @@
       color: rgba(255, 255, 255, 0.52);
     }
 
+    .field input[type="datetime-local"] {
+      color-scheme: dark;
+    }
+
     .field select option {
       color: var(--ink);
     }
 
     .booking-form button {
       align-self: end;
+      grid-column: 4 / 5;
       min-height: 48px;
       border: 0;
       border-radius: 8px;
@@ -593,6 +598,10 @@
       .process,
       .booking-form {
         grid-template-columns: 1fr;
+      }
+
+      .booking-form button {
+        grid-column: auto;
       }
 
       .section-head {
@@ -846,6 +855,10 @@
             <label for="phone">联系电话</label>
             <input id="phone" name="phone" type="tel" placeholder="请输入手机号">
           </div>
+          <div class="field">
+            <label for="arrivalTime">到店时间</label>
+            <input id="arrivalTime" name="arrivalTime" type="datetime-local">
+          </div>
           <button type="submit">提交预约</button>
           <p class="form-note" id="formNote" aria-live="polite"></p>
         </form>
@@ -865,7 +878,7 @@
 
     bookingForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      formNote.textContent = "预约信息已收到，门店会尽快联系你确认具体档期。";
+      formNote.textContent = "预约信息已收到，门店会尽快联系你确认到店时间与具体档期。";
       bookingForm.reset();
     });
   </script>
